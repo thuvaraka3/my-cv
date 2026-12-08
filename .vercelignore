@@ -1,0 +1,19 @@
+.env
+.env.*
+!.env.example
+node_modules
+.git
+.gitignore
+.vercel
+DEPLOY.md
+firestore.rules
+README.md
+
+# Never upload credentials: they would be served as public static files.
+*service*account*.json
+firebase-service-account*.json
+*firebase-adminsdk*.json
+*adminsdk*.json
+*credential*.json
+*.pem
+*.p12
