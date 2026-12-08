@@ -479,17 +479,6 @@
                     live: '#',
                     status: 'Completed',
                 },
-                {
-                    title: 'JobNex AI',
-                    subtitle: 'AI-Powered Job Portal',
-                    desc: 'An intelligent job portal that provides CV analysis, ATS simulation, AI career guidance, personalized job recommendations, and resume building features.',
-                    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop',
-                    tags: ['React', 'Flask', 'MySQL', 'Firebase', 'Gemini API'],
-                    features: ['CV Analyzer', 'ATS Simulation', 'AI Career Assistant', 'Resume Builder'],
-                    github: '#',
-                    live: '#',
-                    status: 'In Development',
-                },
             ],
             education: [
                 {
@@ -551,7 +540,13 @@
         }
 
         function getData() {
-            return deepMerge(DEFAULT_DATA, loadData());
+            const merged = deepMerge(DEFAULT_DATA, loadData());
+            const projects = Array.isArray(merged.projects) ? merged.projects : [];
+            const hasNewRepos = projects.some(p => p && typeof p.github === 'string' && p.github.includes('github.com/thuvaraka3/'));
+            if (!hasNewRepos && DEFAULT_DATA.projects.some(p => p.github && p.github.includes('github.com/thuvaraka3/'))) {
+                merged.projects = DEFAULT_DATA.projects;
+            }
+            return merged;
         }
 
         // === SOCIAL ICON LIBRARY ===
